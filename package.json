@@ -1,0 +1,51 @@
+{
+  "name": "env-proof",
+  "version": "1.0.0",
+  "description": "Prove your environment before you run. Validate env vars against a typed contract — fail fast in dev and CI, never leak secrets.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "bin": {
+    "env-proof": "./dist/bin.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/dsk-dev-ai/env-proof.git"
+  },
+  "keywords": [
+    "environment",
+    "env",
+    "validation",
+    "validator",
+    "contract",
+    "ci",
+    "config",
+    "dotenv-alternative",
+    "fail-fast",
+    "zero-dependency"
+  ],
+  "author": {
+    "name": "dsk-dev-ai",
+    "url": "https://github.com/dsk-dev-ai"
+  },
+  "bugs": {
+    "url": "https://github.com/dsk-dev-ai/env-proof/issues"
+  },
+  "homepage": "https://github.com/dsk-dev-ai/env-proof#readme"
+}
