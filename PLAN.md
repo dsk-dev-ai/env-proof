@@ -96,7 +96,7 @@ cli.ts ──▶ contract/* ──▶ engine/* ◀── index.ts (public API)
 ```
 
 Key rules:
-- `validateEnv()` **never reads `process.env` itself** — callers always pass the env object. Trivially testable, embeddable anywhere.
+- `validateEnv()` does not read `process.env` when an environment object is supplied; when omitted, it takes a snapshot of `process.env` at call time. Trivially testable, embeddable anywhere.
 - Output modules consume only `ValidationResult` — new formats later cost nothing.
 - All error messages are generated from **error codes**, never raw values.
 
@@ -117,14 +117,14 @@ Detection at load time (capability probe), never a hard engines failure — JSON
 
 Each phase ends with all its exit criteria met and committed. No feature of a later phase may leak in early.
 
-### Phase 0 — Foundation & Naming *(today)*
+### Phase 0 — Foundation & Naming *(complete)*
 - [x] Name locked (`env-proof`), availability verified on npm
 - [x] PLAN.md (this file)
 - [x] SPEC.md (exact V1 specification — single source of truth)
-- [ ] Rename GitHub repo → `env-proof`
-- [ ] Rewrite `package.json`: name `env-proof`, `"type": "module"`, license MIT, description, keywords, `engines`, `bin`, `files`, `exports`
-- [ ] LICENSE (MIT), `.gitignore`, README placeholder with one-liner
-- [ ] Initial commit
+- [x] Rename GitHub repo → `env-proof`
+- [x] Rewrite `package.json`: name `env-proof`, `"type": "module"`, license MIT, description, keywords, `engines`, `bin`, `files`, `exports`
+- [x] LICENSE (MIT), `.gitignore`, README placeholder with one-liner
+- [x] Initial commit
 
 **Exit criteria:** repo metadata matches SPEC; first green commit pushed.
 

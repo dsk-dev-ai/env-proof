@@ -176,8 +176,8 @@ const result = validateEnv(contract, process.env);
 if (!result.valid) process.exit(1);
 ```
 
-- `validateEnv(contract, env?)` — `env` defaults to a snapshot of `process.env` taken at call time.
-- Pure function: no filesystem access, no globals read besides the optional default argument, no output.
+- `validateEnv(contract, env?)` — when `env` is omitted, a snapshot of `process.env` is taken at call time; when supplied, that object is used exclusively.
+- Pure function: no filesystem access, no output, no mutation of arguments. It does not read `process.env` when an environment object is supplied; only the optional default argument touches globals.
 - Also exported: all TypeScript types and the `ErrorCode` union.
 - Named export `contract` or default export both accepted when loading contract modules.
 
