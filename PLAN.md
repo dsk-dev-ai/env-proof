@@ -129,10 +129,10 @@ Each phase ends with all its exit criteria met and committed. No feature of a la
 **Exit criteria:** repo metadata matches SPEC; first green commit pushed.
 
 ### Phase 1 — Engine core
-- [ ] `engine/types.ts` — full type definitions per SPEC §3–§5
+- [x]  — full type definitions per SPEC §3–§5
 - [ ] `engine/rules.ts` + `engine/validate.ts` — required, string, number, boolean, url, enum, minLength/maxLength, min/max
-- [ ] Error-code taxonomy implemented exactly per SPEC §6
-- [ ] Unit tests: every rule × pass/fail/boundary cases (empty string, negative numbers, boolean variants, malformed URL…)
+- [x] Error-code taxonomy implemented exactly per SPEC §6
+- [x] Unit tests: every rule × pass/fail/boundary cases (empty string, negative numbers, boolean variants, malformed URL…)
 
 **Exit criteria:** `node --test` green; 100 % rule coverage incl. edge cases.
 

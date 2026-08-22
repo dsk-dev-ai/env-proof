@@ -22,7 +22,9 @@
     "dist"
   ],
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test \"test/unit/*.test.ts\""
   },
   "repository": {
     "type": "git",
@@ -47,5 +49,9 @@
   "bugs": {
     "url": "https://github.com/dsk-dev-ai/env-proof/issues"
   },
-  "homepage": "https://github.com/dsk-dev-ai/env-proof#readme"
+  "homepage": "https://github.com/dsk-dev-ai/env-proof#readme",
+  "devDependencies": {
+    "@types/node": "^24.13.3",
+    "typescript": "^5.9.3"
+  }
 }
