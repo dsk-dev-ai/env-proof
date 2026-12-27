@@ -240,6 +240,35 @@ describe('number constraints', () => {
     assert.equal(failure.code, 'ABOVE_MAX');
   });
 
+  it('supports negative ranges inclusively', () => {
+    const rule: VarRule = { type: 'number', min: -10, max: -1 };
+    assert.equal(constraintError('-10', rule), null);
+    assert.equal(constraintError('-1', rule), null);
+    assert.equal(constraintError('-5', rule), null);
+
+    const below = constraintError('-11', rule);
+    assert.ok(below);
+    assert.equal(below.code, 'BELOW_MIN');
+    assert.equal(below.expected, 'minimum: -10');
+
+    const justAboveMax = constraintError('-0.5', rule);
+    assert.ok(justAboveMax);
+    assert.equal(justAboveMax.code, 'ABOVE_MAX');
+
+    const zero = constraintError('0', rule);
+    assert.ok(zero);
+    assert.equal(zero.code, 'ABOVE_MAX');
+  });
+
+  it('supports fractional bounds inclusively', () => {
+    const rule: VarRule = { type: 'number', min: 0.5 };
+    assert.equal(constraintError('.5', rule), null);
+    const below = constraintError('.49', rule);
+    assert.ok(below);
+    assert.equal(below.code, 'BELOW_MIN');
+  });
+
+  it('reports BELOW_MIN with a safe expected description', () => {
     const failure = constraintError('0', { type: 'number', min: 1 });
     assert.ok(failure);
     assert.equal(failure.message, 'Environment variable is below the minimum.');

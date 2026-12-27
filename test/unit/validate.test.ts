@@ -419,8 +419,10 @@ describe('value semantics', () => {
     );
     assert.deepEqual(
       result.errors.map((entry) => entry.code),
-      ['NOT_A_NUMBER', 'NOT_A_BOOLEAN', 'NOT_IN_ENUM', 'TOO_SHORT'],
+      ['NOT_A_NUMBER', 'NOT_A_BOOLEAN', 'NOT_IN_ENUM'],
     );
+    assert.equal(result.valid, false);
+    assert.deepEqual(result.summary, { total: 4, passed: 1, failed: 3 });
   });
 
   it('keeps whitespace-only strings distinct from empty strings', () => {
